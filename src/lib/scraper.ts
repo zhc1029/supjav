@@ -705,12 +705,29 @@ export function parseWatchConfig($: cheerio.CheerioAPI): Record<string, unknown>
     addCandidate($(el).html() || undefined);
   });
 
-  return (
+  const config = (
     candidates.find((candidate) => isRecord(candidate.playback)) ||
     candidates.find((candidate) => Array.isArray(candidate.playerSources)) ||
     candidates.find((candidate) => typeof candidate.videoTitle === "string") ||
     {}
   );
+
+  // The current watch page keeps the ticket in JSON and derives the endpoint in watch.js.
+  if (
+    isRecord(config.playback) &&
+    (typeof config.playback.endpoint !== "string" || !config.playback.endpoint) &&
+    (typeof config.videoId === "string" || typeof config.videoId === "number")
+  ) {
+    return {
+      ...config,
+      playback: {
+        ...config.playback,
+        endpoint: `/video/${config.videoId}/playback`,
+      },
+    };
+  }
+
+  return config;
 }
 
 export function mapPlayerSources(
