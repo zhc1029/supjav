@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import VideoPlayer from '@/components/VideoPlayer';
 import VideoGrid from '@/components/VideoGrid';
 import SectionHeader from '@/components/SectionHeader';
 import { getVideoDetail, getTrending } from '@/lib/api';
@@ -62,7 +61,29 @@ export default async function VideoPage({
         {/* Main content */}
         <div className="lg:col-span-2 space-y-6">
           {/* Player */}
-          <VideoPlayer streams={video.streams} poster={video.poster} title={video.title} />
+          <div>
+            <div className="aspect-video bg-black rounded-2xl overflow-hidden border border-white/5">
+              <iframe
+                src={`https://javtiful.com/embed/${encodeURIComponent(video.id)}`}
+                title={`Video player: ${video.title}`}
+                className="w-full h-full"
+                allow="fullscreen; picture-in-picture"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+            <p className="mt-2 text-xs text-white/50">
+              Playback is provided by Javtiful. The video may take a minute to load.{' '}
+              <a
+                href={`https://javtiful.com/video/${encodeURIComponent(video.id)}/${encodeURIComponent(slug)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-400 hover:underline"
+              >
+                Open on Javtiful
+              </a>
+            </p>
+          </div>
 
           {/* Title & Meta */}
           <div>
